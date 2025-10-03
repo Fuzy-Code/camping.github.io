@@ -1,0 +1,683 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+    min-width: auto;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: rgb(0, 0, 0);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#header {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  color: white;
+
+  
+  display: flex;
+  flex-direction: column;  /* можно row, если надо сбоку */
+  justify-content: center; /* центр по вертикали */
+  align-items: center;     /* центр по горизонтали */
+  text-align: center;
+}
+
+#header-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* растягивает как фон */
+  z-index: -1;     
+}
+
+#nav-bar {
+  width: 100%;
+  height: 8%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 1;
+  gap: 15%; 
+  top: 0;
+  left: 0;
+}
+
+.nav-link {
+  text-decoration: none;
+
+  font-size: 20px;
+  border: none;
+  padding: 10px auto;   /* нормальные отступы */
+  cursor: pointer;
+  color: white;
+  white-space: nowrap;  /* запрет переноса текста */
+   transition: transform 0.3s ease;
+   font-family: Verdana, Geneva, sans-serif;
+   font-weight: 600;
+}
+
+
+.nav-link:hover {
+  transform: scale(1.1);
+}
+
+#borderhead {
+  background-color: rgba(0, 0, 0, 0.9);
+  border-radius: 50px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 125%;
+  max-width: 400px;
+  padding: 12px 16px;
+  opacity: 0;
+  transform: translateY(20px); 
+  animation: slideIn 1s ease-out forwards;
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0); 
+  }
+}
+
+#preis {
+    background-color: black;
+    border-radius: 50px;
+    display: inline-block;
+    position: absolute;
+    top: 50%;
+    left: 70%;
+    text-align: center;
+
+    font-size: 25px;
+    width: 25%;
+      opacity: 0;
+  transform: translateX(100%); 
+  animation: slideIn 1s ease-out forwards;
+  font-size: 50px;
+}
+
+
+#money {
+    color: green;
+}
+
+#grand {
+    background: linear-gradient(90deg,#3a5a40, #6b8e23, #f4a300, #3498db);
+    background-size: 300%;
+    animation: shine 5s infinite;
+    color: transparent;
+    background-clip: text;
+}
+
+@keyframes shine {
+    0% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+  100% {
+    background-position: 0% center;
+  }
+}
+
+#tablebackground {
+    background-color: black;
+    height: 100vh;
+    color: white;
+}
+
+#tableh1 {
+    text-align: center;
+    font-size: 50px;
+    padding: 5%;
+    
+}
+
+li {
+    list-style-type: none;
+    padding: 10px 10px 10px 10px;
+}
+
+#table {
+    background-color: rgba(51, 51, 51, 0.5);
+    margin: 0 auto; 
+    width: 40%;
+    text-align: center;
+    font-size: 25px;
+    border-radius: 10px;
+    margin-top: -2%;
+
+}
+
+
+
+#liklein {
+  display: block;
+  font-size: 20px;
+  padding-top: 10px;
+}
+
+#pricelist {
+  position: relative;
+  overflow: hidden;    
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;   
+  align-items: center;      
+  gap: 30px;               
+
+  color: white;
+  font-size: 20px;
+  padding: 0 5%;            
+}
+
+
+#preisp {
+  padding: 25px;
+   margin-bottom: 15px;
+   display: block;
+   height: 70%;
+   
+}
+
+#preis1 {
+  z-index: 1;
+   display: inline-block;
+  background-color: rgba(0, 0, 0, 0.9);
+  border-radius: 25px;
+  text-align: center;
+  width: 25%;
+    height: 60%;
+  padding: 2%;
+  margin: 2%;
+     transition: transform 0.3s ease;
+
+}
+
+#preis2 {
+   z-index: 1;
+   display: inline-block;
+  background-color: rgba(0, 0, 0, 0.9);
+  border-radius: 25px;
+  text-align: center;
+  width: 25%;
+  height: 60%;
+  padding: 2%;
+    margin: 2%;
+    transition: transform 0.3s ease;
+}
+
+#preis3 {
+   z-index: 1;
+   display: inline-block;
+  background-color: rgba(0, 0, 0, 0.9);
+  border-radius: 25px;
+  text-align: center;
+  width: 25%;
+  height: 60%;
+  padding: 2%;
+    margin: 2%;
+    transition: transform 0.3s ease;
+}
+
+#pricebutton {
+  color: white;
+  background-color: #3a5a40;
+  border-radius: 10px;
+  font-size: 20px;
+  border: none;
+  padding: 2%  4%;
+  cursor: pointer;
+   transition: transform 0.3s ease;
+   position: relative;
+  top: -10%;
+}
+
+#preis1:hover {
+  transform: scale(1.05);
+}
+
+#preis2:hover {
+  transform: scale(1.05);
+}
+
+
+#preis3:hover {
+  transform: scale(1.05);
+}
+
+
+#pricebutton:hover {
+  transform: scale(1.2);
+}
+
+.bg-video {
+  position: absolute;
+  left: 0;
+  width: 100%; 
+  height: 100%;
+  object-fit: cover; 
+  z-index: -1; 
+}
+
+#form {
+
+width: 100%;
+height: auto;
+border-radius: 50px;
+  position: relative;
+}
+
+
+#h2form {
+  text-align: center;
+  font-size: 30px;
+}
+
+#name {
+  display: block;
+  padding: 2%;
+  margin: 0 auto;
+}
+
+#email {
+  display: block;
+  padding: 2%;
+    margin: 3% auto;
+}
+
+#submit {
+  display: block;
+  margin: 10% auto;
+  padding: 2% 4%;
+  cursor: pointer;
+  background-color: #3a5a40;
+  border: none;
+  border-radius: 50px;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  transition: transform 0.3s ease;
+}
+
+#submit:hover {
+  transform: scale(1.1);
+}
+
+@media screen and (max-width: 1700px) {
+    #borderhead {
+
+    border-radius: 50px;
+    font-family: Arial, Helvetica, sans-serif;
+    display: inline-block;
+    position: absolute;
+
+    font-size: 120%;
+    width: auto;
+    height: auto;
+      padding: 12px 16px;
+  }
+
+  #table {
+        position: relative;
+
+    margin: 5% auto;
+    width: 90%;
+    height: auto;
+    font-size: 100%;
+    display: block;
+      padding: 3% 0;
+  }
+
+  #tablebackground {
+    height: auto;
+  }
+
+  li {
+    font-size: 23px;
+  }
+
+
+
+}
+
+@media screen and (max-width: 1600px) {
+    #borderhead {
+
+    border-radius: 50px;
+    font-family: Arial, Helvetica, sans-serif;
+    display: inline-block;
+    position: absolute;
+
+    font-size: 120%;
+    width: auto;
+    height: auto;
+      padding: 12px 16px;
+  }
+
+  #table {
+        position: relative;
+
+    margin: 5% auto;
+    width: 90%;
+    height: auto;
+    font-size: 100%;
+    display: block;
+      padding: 3% 0;
+  }
+
+  #tablebackground {
+    height: auto;
+  }
+
+  li {
+    font-size: 23px;
+  }
+
+  #pricelist{
+        position: relative;
+    top: auto;
+    left: auto;
+    margin: 0 auto;
+    width: 90%;
+    height: auto;
+    font-size: 100%;
+    display: block;
+  }
+
+  #preis1,  #preis2, #preis3 {
+  display: block;
+  width: 95%;
+  height: auto;
+  margin: 10% auto;
+}
+  #preisp {
+    font-size: 20px;
+  }
+
+  #price {
+    height: auto;
+  }
+}
+
+
+
+@media screen and (max-width: 1600px) {
+    #borderhead {
+
+    border-radius: 50px;
+    font-family: Arial, Helvetica, sans-serif;
+    display: inline-block;
+    position: absolute;
+
+    font-size: 120%;
+    width: auto;
+    height: auto;
+      padding: 12px 16px;
+  }
+
+  #table {
+        position: relative;
+
+    margin: 5% auto;
+    width: 90%;
+    height: auto;
+    font-size: 100%;
+    display: block;
+      padding: 3% 0;
+  }
+
+  #tablebackground {
+    height: auto;
+  }
+
+  li {
+    font-size: 23px;
+  }
+
+  #pricelist{
+        position: relative;
+    top: auto;
+    left: auto;
+    margin: 0 auto;
+    width: 90%;
+    height: auto;
+    font-size: 100%;
+    display: block;
+  }
+
+  #preis1,  #preis2, #preis3 {
+  display: block;
+  width: 95%;
+  height: auto;
+  margin: 10% auto;
+}
+  #preisp {
+    font-size: 20px;
+  }
+
+  #price {
+    height: auto;
+  }
+}
+  
+
+
+@media screen and (max-width: 1400px) {
+    #borderhead {
+
+    border-radius: 50px;
+    font-family: Arial, Helvetica, sans-serif;
+    display: inline-block;
+    position: absolute;
+
+    font-size: 120%;
+    width: auto;
+    height: auto;
+      padding: 12px 16px;
+  }
+
+  #table {
+        position: relative;
+
+    margin: 5% auto;
+    width: 90%;
+    height: auto;
+    font-size: 100%;
+    display: block;
+      padding: 3% 0;
+  }
+
+  #tablebackground {
+    height: auto;
+  }
+
+  li {
+    font-size: 23px;
+  }
+
+  #pricelist{
+        position: relative;
+    top: auto;
+    left: auto;
+    margin: 0 auto;
+    width: 90%;
+    height: auto;
+    font-size: 100%;
+    display: block;
+  }
+
+  #preis1,  #preis2, #preis3 {
+  display: block;
+  width: 95%;
+  height: auto;
+  margin: 10% auto;
+}
+  #preisp {
+    font-size: 20px;
+  }
+
+  #price {
+    height: auto;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+    #borderhead {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: 20% auto;
+
+    font-size: 100%;
+    display: block;
+  }
+}
+
+@media screen and (max-width: 1000px) {
+    #borderhead {
+    position: relative;
+
+    margin: 20% auto;
+    width: auto;
+    height: auto;
+    font-size: 100%;
+    display: block;
+    }
+}
+
+@media screen and (max-width: 800px) {
+    #borderhead {
+    position: relative;
+    margin: 30% auto;
+    font-size: 100%;
+    display: block;
+    margin: auto;
+  }
+
+  #table {
+        position: relative;
+    top: auto;
+    left: auto;
+    margin: 5% auto;
+    width: 90%;
+    height: auto;
+    font-size: 100%;
+    display: block;
+      padding: 3% 0;
+  }
+
+  #tablebackground {
+    height: auto;
+  }
+
+  li {
+    font-size: 23px;
+  }
+
+  #pricelist{
+        position: relative;
+    top: auto;
+    left: auto;
+    margin: 0 auto;
+    width: 90%;
+    height: auto;
+    font-size: 100%;
+    display: block;
+  }
+
+  #preis1,  #preis2, #preis3 {
+  display: block;
+  width: 95%;
+  height: auto;
+  margin: 10% auto;
+}
+  #preisp {
+    font-size: 20px;
+  }
+
+  #price {
+    height: auto;
+  }
+} 
+
+@media screen and (max-width: 600px) {
+  #borderhead {
+    position: relative;
+    margin: 40% auto;
+    font-size: 100%;
+    display: block;
+
+  }
+
+  #table {
+        position: relative;
+    top: auto;
+    left: auto;
+    margin: 5% auto;
+    width: 90%;
+    height: auto;
+    font-size: 100%;
+    display: block;
+      padding: 3% 0;
+  }
+
+  #tablebackground {
+    height: auto;
+  }
+
+  li {
+    font-size: 23px;
+  }
+
+  #pricelist{
+        position: relative;
+    top: auto;
+    left: auto;
+    margin: 0 auto;
+    width: 90%;
+    height: auto;
+    font-size: 100%;
+    display: block;
+  }
+
+  #preis1,  #preis2, #preis3 {
+  display: block;
+  width: 95%;
+  height: auto;
+  margin: 10% auto;
+}
+  #preisp {
+    font-size: 20px;
+  }
+
+  #price {
+    height: auto;
+  }
+  
+  @media screen and (max-width: 400px) {
+    #borderhead {
+    position: relative;
+    margin: 30% auto;
+    font-size: 100%;
+    display: block;
+  }
+} 
+}
